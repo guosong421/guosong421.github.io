@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="请求没到，和写完后回执丢了，屏幕上看起来一样。把两种情况放在一起试一遍。">
+<title>发送超时后，为什么别急着换个编号？ · Guosong 的技术书架</title>
+<style>:root{--bg:#f4f7fb;--ink:#172a3d;--soft:#536a83;--line:#dae4ef;--blue:#2358dd;--tint:#eef4ff;--shadow:0 3px 10px #253f6805}
+*{box-sizing:border-box}
+html{font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-break:strict}
+body,h1,h2,h3,p{margin:0}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit}
+button{padding:0;border:0;background:none;cursor:pointer;text-align:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #82adff;outline-offset:3px}
+button:hover,a:hover{color:var(--blue)}
+.i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:-.22em;flex:none}
+.bound{width:min(1160px,calc(100% - 88px));margin:0 auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .bound,.brand,.tools,nav,nav a,.find,.gh,.actions,.actions a,.eyebrow,.meta,.section-title,.pick,.searchbar,.foot{display:flex;align-items:center}
+.top .bound{height:74px;gap:58px}
+.brand{gap:11px;letter-spacing:-.035em;font-size:22px;font-weight:740;white-space:nowrap}
+.brand svg{width:34px}
+.suffix{font-size:18px;letter-spacing:.01em}
+nav{align-self:stretch;gap:35px;font-size:15px;font-weight:550;color:#53657b}
+nav a{height:100%;position:relative}
+[data-page=shelf] .nav-shelf,[data-page=notes] .nav-notes{color:var(--blue)}
+[data-page=shelf] .nav-shelf:after,[data-page=notes] .nav-notes:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--blue)}
+.tools{margin-left:auto;gap:26px}
+.find{font-size:13px;gap:8px;color:#61748b;border-radius:8px;background:#f7f9fc;border:1px solid #e1e8f1;height:36px;padding:0 9px 0 12px}
+.find:hover{border-color:#a8bfeb}
+.find .i{font-size:15px}
+kbd{font-size:12px;color:var(--soft);background:white;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:24px;line-height:18px}
+.gh{gap:4px;font-weight:560;font-size:14px}
+.gh .i{color:#5b6c82}
+.feature,.posts,.note{box-shadow:var(--shadow);border:1px solid var(--line);background:white;border-radius:14px}
+.feature{margin-top:34px}
+.spread{display:grid;grid-template-columns:1fr .98fr;align-items:center;gap:3.6%;padding:43px 42px 42px 50px}
+.eyebrow{font-size:13px;line-height:1.5;font-weight:650;letter-spacing:.045em;color:var(--blue);gap:12px}
+.eyebrow i{width:22px;height:2px;background:currentColor}
+.eyebrow span{color:#a2b7d9;font-weight:400}
+h1{font-size:clamp(38px,3.8vw,54px);line-height:1.24;letter-spacing:-.035em;margin:15px 0}
+.description p{color:#465f77;font-size:16px;line-height:1.88;text-wrap:balance;max-width:490px}
+.meta{gap:10px;font-size:13px;color:var(--soft);margin:18px 0 26px}
+.meta i{display:block;width:3px;height:3px;background:#899db4;border-radius:50%}
+.meta span{border-left:1px solid #c9d6e5;line-height:1.1;margin-left:5px;padding-left:15px}
+.actions{gap:14px}
+.actions a{height:44px;justify-content:center;gap:9px;border-radius:8px;font-size:15px;font-weight:550;color:#29435e;border:1px solid #d1deed;padding:0 19px}
+.actions .read{background:var(--blue);border-color:var(--blue);color:white;padding:0 23px}
+.actions a:hover{background:var(--tint)}
+.actions .read:hover{background:#1744bc}
+.figure{display:block}
+.figure svg{display:block;width:100%}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:23px 0}
+.pick{padding:2px 10px 2px clamp(15px,2.5vw,37px);gap:14px;line-height:1.4}
+.pick+.pick{border-left:1px solid var(--line)}
+.pick b{font-size:15px;font-weight:600}
+.pick small{display:block;color:var(--soft);font-size:13px;margin-top:5px}
+.pick:hover small{color:var(--blue)}
+.badge{display:grid;place-items:center;height:42px;width:42px;border-radius:11px;color:var(--blue);background:#e9f1ff;flex:none;font-size:19px}
+.badge.devices{color:#087b78;background:#e4f6f2}
+.badge.retry{color:#7652bc;background:#f2edfc}
+.badge.pulse{color:#ae671b;background:#fff2de}
+.more,#notes{scroll-margin-top:20px;margin-top:34px}
+.section-title{justify-content:space-between;margin-bottom:16px}
+h2{font-size:23px;letter-spacing:-.025em;line-height:1.5}
+.section-title span{color:var(--soft);font-size:13px}
+.posts{overflow:hidden;border-radius:12px}
+.post{display:grid;grid-template-columns:118px 1fr auto;align-items:center;padding:22px 26px;gap:16px}
+.post+.post{border-top:1px solid var(--line)}
+.post strong{font-size:17px}
+.post span span,.date{display:block;color:var(--soft);font-size:14px}
+.post span span{margin-top:3px}
+.date{font-variant-numeric:tabular-nums;font-size:13px}
+.post .i{color:var(--blue)}
+.foot{font-size:13px;color:var(--soft);justify-content:space-between;padding:32px 0 42px}
+dialog{color:var(--ink);background:white;border:1px solid #dae4ef;border-radius:15px;width:min(540px,92vw);padding:0;box-shadow:0 12px 40px #172a3d18;max-height:82dvh}
+dialog::backdrop{background:#172a3d4a}
+body:has(dialog[open]){overflow:hidden}
+.close{width:34px;height:34px;border-radius:8px;color:var(--soft);display:grid;place-items:center;flex:none}
+.close:hover{background:var(--tint)}
+.note a{font-size:14px;color:var(--blue);font-weight:550}.note a:hover{text-decoration:underline}
+.searchbar{padding:12px 16px 12px 22px;color:var(--blue);gap:10px;border-bottom:1px solid var(--line)}
+.searchbar input{outline:none;border:0;flex:1;min-width:0;background:white;font-size:16px;color:var(--ink)}
+.results{height:min(54dvh,480px);overflow:auto;padding:10px;overscroll-behavior:contain}
+.results a{display:block;padding:10px 15px;border-radius:8px;font-size:15px}
+.results a:hover,.results a:focus{background:var(--tint)}
+.results a:focus{outline-offset:-3px}
+.results small{display:block;color:var(--soft);font-size:12px}
+.results p{padding:20px;font-size:14px}
+.note{max-width:808px;margin:35px auto 0;padding:45px 56px;font-size:17px;line-height:1.95}
+.note h1{font-size:clamp(28px,3.1vw,36px);line-height:1.4;margin:16px 0 20px}
+.note h2{margin-top:32px}
+.note p{margin:14px 0}
+.note code{font-size:15px;color:#1547b9;background:var(--tint);padding:3px 5px;border-radius:4px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:23px 0}
+.cases section{background:#eff5ff;border:1px solid #d6e5ff;border-radius:12px;padding:19px 22px}
+.cases section+section{background:#ecf8f7;border-color:#c8ebe6}
+.cases h3{font-size:15px}
+.cases strong{color:var(--blue);font-size:27px;line-height:1.45}
+.cases section+section strong{color:#0a706b}
+.cases p{font-size:15px;color:#435c74;line-height:1.8;margin:4px 0 0}
+.note aside{font-size:15px;border-left:3px solid #8ab4f2;padding-left:15px;color:var(--soft);margin:23px 0}
+.note footer{border-top:1px solid var(--line);padding-top:22px;margin-top:28px;font-size:14px;color:var(--soft)}
+.note footer div{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:1140px){
+.bound{width:calc(100% - 56px)}.spread{padding:38px 28px 36px 34px;gap:1.8%}
+.pick{gap:11px;padding-left:19px}
+.top .bound{gap:42px}
+}
+@media(max-width:970px){
+.picks{grid-template-columns:repeat(2,1fr)}
+
+.picks{row-gap:22px}.pick{padding-left:30px;gap:14px}.pick:nth-child(odd){border-left:0}
+.top .bound{gap:30px}.tools,nav{gap:20px}.find{padding:8px}.find span,kbd{display:none}
+.spread{grid-template-columns:1fr .94fr;gap:0;padding:30px 20px 30px 30px}.description p{font-size:15px}.meta{gap:8px;font-size:12px}
+}
+@media(max-width:760px){
+.bound{width:calc(100% - 32px)}.top .bound{height:62px;gap:24px}.tools{gap:15px}.brand{font-size:20px;gap:8px}.brand svg{width:30px}
+.suffix{font-size:16px}.feature{margin-top:20px}.spread{display:block;padding:30px 26px 10px}.description p{max-width:none}.meta{margin:14px 0 20px}
+.figure svg{width:min(100%,430px);margin:16px auto 0}.gh{font-size:13px}nav{font-size:14px}
+.note{margin-top:18px;font-size:16px;padding:26px 24px}.post{padding:18px;grid-template-columns:1fr auto;gap:4px 15px}
+.post .date{grid-column:1/-1}.post span span{font-size:13px}
+}
+@media(max-width:600px){
+.bound{width:calc(100% - 28px)}.top .bound{gap:12px;justify-content:space-between}.brand{font-size:18px;letter-spacing:-.03em;gap:6px}.brand svg{width:26px}
+.top .tools{gap:8px;margin:0}.find{height:32px;padding:6px}.suffix,.gh .i{display:none}nav{gap:15px;font-size:13px}
+h1{font-size:clamp(32px,8.8vw,39px);margin:12px 0}.eyebrow{font-size:12px;gap:10px}
+.spread{padding:24px 20px 4px}.meta{font-size:12px;gap:7px;flex-wrap:wrap;row-gap:8px}.meta span{padding-left:9px;margin-left:1px}
+.description p{line-height:1.78}.actions{gap:10px}.actions a,.actions .read{padding:0 15px;font-size:14px;height:42px}
+.figure svg{margin-top:14px}.picks{row-gap:21px;padding:17px 0}
+.pick{position:relative;display:block;padding:0 4px 0 16px}.pick b{font-size:14px}.pick small{margin-top:5px;font-size:12px}
+.badge{display:inline-grid;width:26px;height:26px;border-radius:6px;font-size:14px;margin-right:7px;vertical-align:middle}
+h2{font-size:21px}.section-title{margin-bottom:12px}.section-title span{font-size:12px}.more,#notes{margin-top:25px}
+
+.post strong{font-size:16px;text-wrap:balance}.foot{font-size:12px;padding-top:23px}
+.note{padding:24px 18px}.cases{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:370px){
+.gh{display:none}body[data-page] .tools:has(.gh:only-child){display:none}.pick{padding-left:11px}.pick small{font-size:11.5px}
+.actions a,.actions .read{padding:0 12px}.meta{gap:6px;font-size:11px}.spread{padding:21px 15px 3px}
+}
+@media print{
+html{background:white}.top,.tools,dialog,.actions,.foot{display:none}.bound{width:auto}.note,.post,.feature,.posts{box-shadow:none;border:0}.note,.spread{margin:0;padding:0}.cases{break-inside:avoid}
+}
+.description h1{display:flex;align-items:center;gap:22px;margin:16px 0 19px;letter-spacing:-.035em}
+.description h1 small{font-size:22px;letter-spacing:.035em;font-weight:520;border-left:1px solid #b8cce4;padding:4px 0 4px 22px;color:#435f80}
+.section-title a{color:var(--blue);font-size:14px;font-weight:550}
+.section-title a .i{margin-left:5px}
+.post[hidden]{display:none}
+.post .date{display:grid;gap:2px}
+.post .date em{font-style:normal;color:#2656ac;font-weight:550}
+.post:hover{background:#f9fbff}
+.blog{max-width:900px;margin:52px auto 0}
+.blog-heading h1{font-size:42px;margin:10px 0 14px}
+.blog-heading p{color:var(--soft)}
+.blog .posts{border:0;background:transparent;box-shadow:none;border-radius:0}
+.blog .post{padding:30px 0;gap:22px;grid-template-columns:112px 1fr auto;border-bottom:1px solid var(--line);border-top:0}
+.blog .post:hover{background:transparent}
+.blog .post strong{font-size:22px;display:block;margin-bottom:8px}
+.blog .post span span{line-height:1.9;font-size:15px}
+.filters{display:flex;gap:28px;border-bottom:1px solid #ccd8e7;margin-top:32px}
+.filters button{position:relative;font-size:15px;color:var(--soft);padding:9px 1px 13px}
+.filters button[aria-pressed=true]{color:var(--blue);font-weight:600}
+.filters button[aria-pressed=true]::after{content:'';height:3px;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
+.note .eyebrow{flex-wrap:wrap;letter-spacing:0;font-weight:450;color:var(--soft)}
+.more{margin-top:28px}.more h2{margin-bottom:12px}
+@media(max-width:970px){
+.description h1{gap:14px}.description h1 small{font-size:18px;padding-left:14px}
+}
+@media(max-width:760px){
+.blog{margin:30px auto}.blog-heading h1{font-size:33px}.blog-heading p{font-size:15px}
+.filters{gap:19px;margin-top:20px}.filters button{font-size:14px}
+.post .date{display:flex;gap:12px;align-items:center}
+.blog .post{grid-template-columns:1fr auto;padding:22px 0;gap:8px 14px}
+.blog .post strong{font-size:18px;margin-bottom:3px}.blog .post span span{font-size:14px}
+.note .eyebrow{gap:7px}.note .eyebrow a{font-size:12px}
+}
+@media(max-width:600px){
+.description h1{gap:13px;font-size:37px;margin:11px 0 12px}
+.description h1 small{font-size:17px;padding-left:13px}
+nav{gap:12px;white-space:nowrap}.top .bound{gap:8px}
+}
+@media(max-width:390px){.gh{display:none}.tools:has(.gh:only-child){display:none}
+.filters{gap:14px}.filters button{font-size:13px}
+.description h1{font-size:34px}.description h1 small{font-size:16px}
+}
+</style>
+</head>
+<body data-page="notes">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 3v15c3 0 7 0 10 3 3-3 7-3 10-3V3c-3 0-7 0-10 3Zm0 1v13"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6H8m10 0v10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol id="nodes" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 7v4m-6.5 5v-5h13v5"/></symbol>
+<symbol id="devices" viewBox="0 0 24 24"><path d="M11 17H3a1 1 0 0 1-1-1V5q0-1 1-1h15q1 0 1 1v2M9 17v3m-3 0h6"/><rect x="14" y="9" width="8" height="13" rx="1.5"/><path d="M17.6 19.5h.8"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M21 9A9.5 9.5 0 0 0 4 7L2 10m0-6v6h6m-5 5a9.5 9.5 0 0 0 17 2l2-3m0 6v-6h-6"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</defs></svg>
+
+<header class="top">
+ <div class="bound">
+  <a href="../../index.html" class="brand" aria-label="Guosong 的技术书架">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#2358dd" d="M2 6Q11 5 17 10V32Q11 27 2 28Z"/><path d="M20 10Q26 5 35 6V28Q26 27 20 32Z" fill="#6795f4"/><path d="M7 12Q11 12 13 14M7 17Q11 17 13 19M24 14Q27 12 30 12" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg>
+   <span>Guosong<span class="suffix"> 的技术书架</span></span>
+  </a>
+  <nav aria-label="主导航">
+   <a href="../../index.html" class="nav-shelf">图解系列</a>
+   <a href="../../notes/index.html" class="nav-notes">技术笔记</a>
+  </nav>
+  <div class="tools"><a class="gh" href="https://github.com/guosong421" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+ </div>
+</header>
+<main class="bound"><article class="note"><div class="eyebrow"><a href="../index.html">← 技术笔记</a> / 开发笔记 / 2026-12-24</div>
+            <h1>发送超时后，为什么别急着换个编号？</h1><p>小林在工作群发了一句“明早九点见”，电梯门关上，手机一直在转圈。等他走出电梯，屏幕提示发送超时。他又点了一次发送。群里会出现几条消息？</p>
+<h2>先把时间停在超时的那一秒</h2>
+<p>假设群里原有 40 条消息，只有小林在发言。第一条请求叫 <code>lin-01</code>。小林没有收到回执，此时服务端可能有两种完全不同的记录。</p>
+<div class="cases">
+  <section><h3>请求没到</h3><strong>40 条</strong><p>消息还没写进群。网络恢复后重试成功，才会出现第 41 条。</p></section>
+  <section><h3>回执丢了</h3><strong>41 条</strong><p>消息已经写进群。此时用新编号再发一遍，群里就可能出现第 42 条。</p></section>
+</div>
+<p>还有一种情况，第一份请求仍在处理。手机只能确定自己等了多久，凭超时无法判断写入进度。</p>
+<h2>这次重试，服务端认得出来吗？</h2>
+<p>在《图解IM》的群消息重试示例中，服务端在同一频道内用发送者和请求编号查找原件。如果原件已经确认，正文和发送选项也一致，原样重试可以取回同一条记录。换一个编号，服务端就可能把它当作新的发言。</p>
+<p>试着先选“回执丢了”，比较原号原文与换号原文。再把第一次发送改成“请求没到”，观察群内序号有何不同。最后想想，如果小林真的要把时间改到十点，为什么该用新编号发一条更正？</p>
+<aside>这里用一次写入举例。同一条记录还可能通过推送和历史补拉两次到达设备，客户端仍要识别重复。</aside>
+
+            <footer><span>接着读 · 《图解IM》</span><div><a href="../../books/im/index.html#ch02-retry">打开重试实验 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a href="../../books/im/index.html#ch08">读第 8 章的并发重试 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div></footer></article></main>
+<div class="foot bound"><a href="../../index.html">Guosong 的技术书架</a><span><a href="../../notes/index.html">技术笔记 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></span></div>
+
+</body></html>
