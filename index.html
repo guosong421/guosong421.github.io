@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="从一个具体问题出发，读懂一门技术。图解、交互实验和源码笔记。">
+<meta name="description" content="每册一个主题，用图解和实验读懂技术原理。">
 <title>图解系列 · Guosong 的技术书架</title>
 <style>:root{--bg:#f4f7fb;--ink:#172a3d;--soft:#536a83;--line:#dae4ef;--blue:#2358dd;--tint:#eef4ff;--shadow:0 3px 10px #253f6805}
 *{box-sizing:border-box}
@@ -17,7 +17,7 @@ button:hover,a:hover{color:var(--blue)}
 .i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:-.22em;flex:none}
 .bound{width:min(1160px,calc(100% - 88px));margin:0 auto}
 .top{background:#fff;border-bottom:1px solid var(--line)}
-.top .bound,.brand,.tools,nav,nav a,.find,.gh,.actions,.actions a,.eyebrow,.meta,.section-title,.pick,.searchbar,.foot{display:flex;align-items:center}
+.top .bound,.brand,.tools,nav,nav a,.find,.gh,.actions,.actions a,.eyebrow,.meta,.pick,.searchbar,.foot{display:flex;align-items:center}
 .top .bound{height:74px;gap:58px}
 .brand{gap:11px;letter-spacing:-.035em;font-size:22px;font-weight:740;white-space:nowrap}
 .brand svg{width:34px}
@@ -61,10 +61,7 @@ h1{font-size:clamp(38px,3.8vw,54px);line-height:1.24;letter-spacing:-.035em;marg
 .badge.devices{color:#087b78;background:#e4f6f2}
 .badge.retry{color:#7652bc;background:#f2edfc}
 .badge.pulse{color:#ae671b;background:#fff2de}
-.more,#notes{scroll-margin-top:20px;margin-top:34px}
-.section-title{justify-content:space-between;margin-bottom:16px}
 h2{font-size:23px;letter-spacing:-.025em;line-height:1.5}
-.section-title span{color:var(--soft);font-size:13px}
 .posts{overflow:hidden;border-radius:12px}
 .post{display:grid;grid-template-columns:118px 1fr auto;align-items:center;padding:22px 26px;gap:16px}
 .post+.post{border-top:1px solid var(--line)}
@@ -131,7 +128,7 @@ h1{font-size:clamp(32px,8.8vw,39px);margin:12px 0}.eyebrow{font-size:12px;gap:10
 .figure svg{margin-top:14px}.picks{row-gap:21px;padding:17px 0}
 .pick{position:relative;display:block;padding:0 4px 0 16px}.pick b{font-size:14px}.pick small{margin-top:5px;font-size:12px}
 .badge{display:inline-grid;width:26px;height:26px;border-radius:6px;font-size:14px;margin-right:7px;vertical-align:middle}
-h2{font-size:21px}.section-title{margin-bottom:12px}.section-title span{font-size:12px}.more,#notes{margin-top:25px}
+h2{font-size:21px}
 
 .post strong{font-size:16px;text-wrap:balance}.foot{font-size:12px;padding-top:23px}
 .note{padding:24px 18px}.cases{grid-template-columns:1fr;gap:10px}
@@ -145,21 +142,19 @@ html{background:white}.top,.tools,dialog,.actions,.foot{display:none}.bound{widt
 }
 .description h1{display:flex;align-items:center;gap:22px;margin:16px 0 19px;letter-spacing:-.035em}
 .description h1 small{font-size:22px;letter-spacing:.035em;font-weight:520;border-left:1px solid #b8cce4;padding:4px 0 4px 22px;color:#435f80}
-.section-title a{color:var(--blue);font-size:14px;font-weight:550}
-.section-title a .i{margin-left:5px}
 .post[hidden]{display:none}
 .post .date{display:grid;gap:2px}
 .post .date em{font-style:normal;color:#2656ac;font-weight:550}
 .post:hover{background:#f9fbff}
-.blog{max-width:900px;margin:52px auto 0}
-.blog-heading h1{font-size:42px;margin:10px 0 14px}
-.blog-heading p{color:var(--soft)}
+.series,.blog{max-width:920px;margin:52px auto 0}
+.series-heading h1,.blog-heading h1{font-size:42px;margin:10px 0 14px}
+.series-heading p,.blog-heading p{color:var(--soft)}
 .blog .posts{border:0;background:transparent;box-shadow:none;border-radius:0}
 .blog .post{padding:30px 0;gap:22px;grid-template-columns:112px 1fr auto;border-bottom:1px solid var(--line);border-top:0}
 .blog .post:hover{background:transparent}
 .blog .post strong{font-size:22px;display:block;margin-bottom:8px}
 .blog .post span span{line-height:1.9;font-size:15px}
-.filters{display:flex;gap:28px;border-bottom:1px solid #ccd8e7;margin-top:32px}
+.filters{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:1px solid #ccd8e7;margin-top:32px}
 .filters button{position:relative;font-size:15px;color:var(--soft);padding:9px 1px 13px}
 .filters button[aria-pressed=true]{color:var(--blue);font-weight:600}
 .filters button[aria-pressed=true]::after{content:'';height:3px;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
@@ -169,7 +164,7 @@ html{background:white}.top,.tools,dialog,.actions,.foot{display:none}.bound{widt
 .description h1{gap:14px}.description h1 small{font-size:18px;padding-left:14px}
 }
 @media(max-width:760px){
-.blog{margin:30px auto}.blog-heading h1{font-size:33px}.blog-heading p{font-size:15px}
+.series,.blog{margin:30px auto 0}.series-heading h1,.blog-heading h1{font-size:33px}.series-heading p,.blog-heading p{font-size:15px}
 .filters{gap:19px;margin-top:20px}.filters button{font-size:14px}
 .post .date{display:flex;gap:12px;align-items:center}
 .blog .post{grid-template-columns:1fr auto;padding:22px 0;gap:8px 14px}
@@ -185,9 +180,64 @@ nav{gap:12px;white-space:nowrap}.top .bound{gap:8px}
 .filters{gap:14px}.filters button{font-size:13px}
 .description h1{font-size:34px}.description h1 small{font-size:16px}
 }
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body>main{flex:1}
+.foot{border-top:1px solid var(--line);padding:21px 0 25px}
+main.bound{padding-bottom:54px}
+.book-list{display:grid;gap:26px;margin-top:32px}
+.book-card,.empty-notes{border-radius:15px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.book-card{display:grid;grid-template-columns:42% 1fr;align-items:center;overflow:hidden;transition:border-color .2s}
+.book-card:hover{border-color:#aec5eb;color:inherit}
+.jacket{background:#e8f1ff;align-self:stretch;display:grid;place-items:center;padding:46px 0 49px}
+.volume{position:relative;isolation:isolate;width:202px;aspect-ratio:22/30;border-radius:4px 8px 8px 4px;background:#2358dd;color:#fff;transform:rotate(-6deg);box-shadow:0 1px #1747b9,1px 3px #f6faff,1px 4px #bccde1,1px 6px #fff,1px 7px #9eadca,1px 9px #1742a4,0 14px 18px #123f9326;transition:transform .25s}
+.volume:before{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:#12398740;border-right:1px solid #9bb7ff77;box-shadow:inset -2px 0 1px #0f348129;border-radius:4px 0 0 4px}
+.volume svg{position:absolute;width:94%;left:6%;bottom:11%;z-index:-1}
+.volume span,.volume strong{position:absolute;left:15%;line-height:1.1}
+.vol-no{top:10%;font-weight:550;font-size:12px;letter-spacing:.04em}
+.volume strong{top:19%;font:750 67px/.98 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.04em}
+.vol-author{bottom:5.5%;font-size:12px;letter-spacing:.06em;font-weight:550}
+.book-copy{padding:40px clamp(34px,6vw,84px)}
+.book-copy h2{font-size:42px;line-height:1.25;margin:19px 0 6px;letter-spacing:-.03em}
+.book-copy p{font-size:21px;color:#435f80;letter-spacing:.04em}
+.book-copy .meta{font-size:14px;margin:19px 0 28px;gap:12px}
+.show-book{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:15px;font-weight:550;border-radius:8px;background:var(--blue);padding:10px 21px;color:white}
+.book-card:hover .show-book{background:#1744bc}
+.eyebrow a:hover,.empty-notes a:hover{text-decoration:underline}
+.empty-notes{text-align:center;margin-top:32px;padding:68px 16px}
+.empty-notes h2{font-size:20px;margin:12px 0}
+.empty-notes a{color:var(--blue);font-size:15px}
+.empty-notes .i{margin-left:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.book-card:hover .volume{transform:translateY(-4px) rotate(-3deg)}
+}
+@media(max-width:760px){
+main.bound{padding-bottom:32px}
+.book-list,.empty-notes{margin-top:22px}
+.empty-notes{padding:44px 12px}
+.jacket{padding:34px 0 39px}
+.volume{width:155px}
+.volume strong{font-size:51px}
+.vol-no,.vol-author{font-size:10px}
+.book-copy{padding:28px 24px}
+.book-copy h2{font-size:33px;margin:14px 0 5px}
+.book-copy p{font-size:18px}
+.book-copy .meta{font-size:13px;gap:9px;margin:14px 0 22px}
+}
+@media(max-width:520px){
+.book-card{grid-template-columns:1fr}
+.book-copy{padding:23px 24px 25px}
+.book-copy h2{margin-top:12px}
+.book-copy .meta{margin:12px 0 19px}
+.show-book{width:100%}
+.jacket{padding:25px 0 32px}
+.volume{width:136px}
+.volume strong{font-size:44px}
+.vol-no,.vol-author{font-size:9px}
+}
+@media print{.book-card{break-inside:avoid}.volume{print-color-adjust:exact}.show-book{display:none}}
 </style>
 </head>
-<body data-page="shelf">
+<body data-page="shelf" data-root="">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 3v15c3 0 7 0 10 3 3-3 7-3 10-3V3c-3 0-7 0-10 3Zm0 1v13"/></symbol>
@@ -212,89 +262,56 @@ nav{gap:12px;white-space:nowrap}.top .bound{gap:8px}
    <a href="index.html" class="nav-shelf">图解系列</a>
    <a href="notes/index.html" class="nav-notes">技术笔记</a>
   </nav>
-  <div class="tools"><button class="find" aria-label="搜索书名或章节"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span>搜书名、章节或笔记</span><kbd>/</kbd></button><a class="gh" href="https://github.com/guosong421" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+  <div class="tools"><button class="find" aria-label="搜索书名或章节"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span>搜索书名或章节</span><kbd>/</kbd></button><a class="gh" href="https://github.com/guosong421" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
  </div>
 </header>
-<main class="bound"><section class="feature" aria-label="图解系列">
- <div class="spread">
-  <div class="description">
-   <div class="eyebrow"><i></i>图解系列<span>/</span>第 01 册<span>/</span>即时通信</div>
-   <h1><a href="books/im/index.html">图解IM</a><small>一条消息的旅程</small></h1>
-   <p>小周关机了，谁给小林回了“发送成功”？从两台手机出发，跟着一条群消息，读懂即时通信系统怎样保存、复制和投递消息。</p>
-   <div class="meta">5 篇 <i></i> 20 章 <i></i> 6 个附录 <span>2026.12.24 公开版</span></div>
-   <div class="actions"><a class="read" href="books/im/index.html#intro"><span>开始阅读</span> <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a href="books/im/index.html#toc"><svg class="i" aria-hidden="true"><use href="#list"/></svg> 全书目录</a></div>
-  </div>
-  <a class="figure" href="books/im/index.html#overview" aria-label="查看完整架构图"><svg viewBox="0 0 562 294" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一条群消息从小林的手机送往三台服务器，小周的手机仍然离线">
-<defs>
-  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#cfddf1"/></pattern>
-  <g id="plate" stroke="#2859c4" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M-47-1v14L0 37l47-24V-1" fill="#fff"/>
-    <path d="M0 23v14l47-24V-1" fill="#afcbff"/>
-    <path d="M-47-1 0-25 47-1 0 23Z" fill="#e5efff"/>
-    <path d="M-39 9l13 6.6m5 2.4 3 1.5" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M22 18l15-7.5" stroke-linecap="round" stroke-width="3" stroke="#6897e9"/>
-  </g>
-  <g id="rack">
-    <path d="M-57 44 0 15l57 29-57 29Z" fill="#cadffd"/>
-    <use href="#plate" y="28"/><use href="#plate" y="14"/><use href="#plate"/>
-    <path d="M0-15 29 0 0 15-29 0Z" fill="#c9deff" stroke="#7aa7f6"/>
-    <path d="M0-9 17 0 0 9-17 0Z" fill="#386fe9"/>
-    <path d="M-9-1 0-6 9-1" fill="none" stroke="#fff" stroke-width="2"/>
-  </g>
-  <g id="phone" stroke="#2a57a5" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M2 102l56 28 23-11-59-29Z" stroke="none" fill="#e1ebfa"/>
-    <path d="M0 5q0-9 9-5l49 25q7 3 7 13v83q0 8-8 6L8 103q-8-4-8-12Z" fill="#abc9fb"/>
-    <path d="M6 2q0-9 9-5l49 25q7 3 7 13v83q0 8-8 6L14 100q-8-4-8-12Z" fill="white"/>
-    <path d="M13 12 64 38v72L13 84Z" fill="#e6f0ff" stroke="#88aae2" stroke-width="1.4"/>
-    <path d="M33 13l11 5.5m-10 84 9 4.5" fill="none"/>
-  </g>
-  <g id="letter" stroke-width="1.8" stroke-linejoin="round">
-    <rect width="38" height="26" x="-19" y="-13" rx="4" fill="#2358dd" stroke="#1747be"/>
-    <path d="M-16-9 0 3 16-9" fill="none" stroke="#fff"/>
-  </g>
-</defs>
-<rect x="0" y="3" width="562" height="288" fill="url(#dots)"/>
-<path d="M90 161 281 63l191 98-191 98Z" stroke="#b4cdf7" stroke-width="1.6" stroke-dasharray="5 5" fill="#eff5ff"/>
-<g stroke-width="3" fill="none" stroke-linejoin="round">
-  <path d="M83 154h49l49 26 100-95 99 95H181" stroke="#3166df"/>
-  <path d="M384 180l49-26h48" stroke="#bf7c25" stroke-dasharray="6 6"/>
-</g>
-<use href="#rack" x="281" y="48"/><use href="#rack" x="181" y="137"/><use href="#rack" x="381" y="137"/>
-<g fill="white" stroke="#265bce" stroke-width="2.6"><circle cx="230" cy="134" r="4"/><circle cx="331" cy="133" r="4"/><circle cx="281" cy="180" r="4"/></g>
-<use href="#phone" transform="translate(13 80)"/><use href="#letter" transform="translate(51 140) skewY(27) scale(.90)"/>
-<use href="#phone" transform="translate(549 80) scale(-1 1)"/>
-<path d="m499 149 23-13" fill="none" stroke="#b77627" stroke-dasharray="4 5" stroke-width="3.5" stroke-linecap="round"/>
-<use href="#letter" transform="translate(120 142) rotate(-9) scale(.72)"/>
-<path d="M92 134h7m-12 6h10" stroke="#6288d6" stroke-width="2" stroke-linecap="round"/>
-<g fill="#405d85" font-family="system-ui,sans-serif" font-size="14" font-weight="550" text-anchor="middle">
-  <text x="55" y="236">小林 · 发送</text>
-  <text x="281" y="241">消息集群</text>
-  <text x="507" y="236" fill="#99631f">小周 · 离线</text>
-</g>
-</svg>
-</a>
+<main class="bound"><section class="series" aria-labelledby="series-title">
+ <div class="series-heading">
+  <h1 id="series-title">图解系列</h1>
+  <p>每册一个主题，用图解和实验读懂技术原理。</p>
  </div>
- <div class="picks"><a class="pick" href="books/im/index.html#overview"><span class="badge nodes"><svg class="i" aria-hidden="true"><use href="#nodes"/></svg></span>
-                     <span><b>架构图</b><small>消息经过哪些服务？</small></span></a><a class="pick" href="books/im/index.html#devices"><span class="badge devices"><svg class="i" aria-hidden="true"><use href="#devices"/></svg></span>
-                     <span><b>多端对照</b><small>手机和电脑如何同步？</small></span></a><a class="pick" href="books/im/index.html#ch02-retry"><span class="badge retry"><svg class="i" aria-hidden="true"><use href="#retry"/></svg></span>
-                     <span><b>动手实验</b><small>重发会多写一条吗？</small></span></a><a class="pick" href="books/im/index.html#ch18"><span class="badge pulse"><svg class="i" aria-hidden="true"><use href="#pulse"/></svg></span>
-                     <span><b>故障现场</b><small>停一台，哪些群还能发？</small></span></a></div>
-</section>
+ <div class="book-list"><a class="book-card" href="books/im/guide/index.html" aria-label="查看《图解IM》">
+ <div class="jacket" aria-hidden="true">
+  <div class="volume">
+   <span class="vol-no">图解系列　/　01</span>
+   <strong>IM</strong>
+   <svg viewBox="0 0 220 158" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-14 122 Q46 162 124 107 T235 68V164H-14Z" fill="#3268e3"/>
+ <g stroke="#87baff" stroke-width="1.3">
+  <path d="M-7 118 Q54 167 137 104 T232 60M-7 127 Q54 174 141 109 T232 67M-7 136 Q54 181 145 114 T232 74"/>
+ </g>
+ <path d="M19 94C79 147 107 62 71 68S85 143 134 63" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/>
+ <circle cx="19" cy="94" r="4" fill="#e2f7ff"/>
+ <circle cx="19" cy="94" r="10" stroke="#badeff"/>
+ <g stroke="#c6e3ff" stroke-width="1.5">
+  <path d="M85 45 181 8 153 87 131 61 118 75 116 51Z" fill="#fff"/>
+  <path d="m116 51 65-43-54 48-9 19Z" fill="#79acff"/>
+  <path d="m127 56 26 31 28-79Z" fill="#ddecff"/>
+  <path d="m118 75 9-19 5 6Z" fill="#abceff"/>
+  <path d="M58 46h10m-5-5v10m121 12h9m-4.5-4.5v9"/>
+ </g>
+</svg>
 
-<section id="notes">
- <div class="section-title"><h2>技术笔记</h2><a href="notes/index.html">全部文章 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div>
- <div class="posts"><a class="post" data-category="开发笔记" href="notes/retry/index.html"><span class="date"><time>2026-12-24</time><em>开发笔记</em></span>
-           <span><strong>发送超时后，为什么别急着换个编号？</strong><span>请求没到，和写完后回执丢了，屏幕上看起来一样。把两种情况放在一起试一遍。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a class="post" data-category="多端同步" href="notes/unread/index.html"><span class="date"><time>2026-12-24</time><em>多端同步</em></span>
-           <span><strong>电脑上读过了，手机为什么还有红点？</strong><span>沿着一次清未读请求，分别看账号的已读位置和手机上的数字是怎样更新的。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a class="post" data-category="故障排查" href="notes/placement/index.html"><span class="date"><time>2026-12-24</time><em>故障排查</em></span>
-           <span><strong>停了一台机器，为什么有的群还能发消息？</strong><span>同一个入口，两个群，两种结果。排查之前，先问这个群以前有没有发过消息。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   <span class="vol-author">Guosong</span>
+  </div>
+ </div>
+ <div class="book-copy">
+  <div class="eyebrow"><i></i>第 01 册<span>/</span>即时通信</div>
+  <h2>图解IM</h2>
+  <p>一条消息的旅程</p>
+  <div class="meta">5 篇 <i></i> 20 章 <i></i> 6 个附录</div>
+  <span class="show-book">查看本书 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+ </div>
+</a>
+</div>
 </section>
-<dialog id="finder" aria-label="搜索书名、章节和笔记">
- <div class="searchbar"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="搜索书名、章节和笔记" aria-label="搜索内容" autofocus><button class="close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+<dialog id="finder" aria-label="搜索书名或章节">
+ <div class="searchbar"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="搜索书名或章节" aria-label="搜索内容" autofocus><button class="close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
  <div class="results"></div>
 </dialog>
 </main>
-<div class="foot bound"><a href="index.html">Guosong 的技术书架</a><span><a href="notes/index.html">技术笔记 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></span></div>
-<script>const [entries,slug,chapters,saved]=[[["图解IM", "图解系列 · 即时通信", "books/im/index.html"], ["网页重发", "IM · 客户端与多端", "books/im/index.html#web-retry"], ["多端对照", "IM · 客户端与多端", "books/im/index.html#devices"], ["未读同步", "IM · 客户端与多端", "books/im/index.html#ch06-unread"], ["服务分工", "IM · 业务服务", "books/im/index.html#teamwork"], ["建群与成员", "IM · 业务服务", "books/im/index.html#group-setup"], ["历史可见性", "IM · 业务服务", "books/im/index.html#visibility"], ["重启与持久化", "IM · 存储与复制", "books/im/index.html#ch03"], ["重试幂等", "IM · 存储与复制", "books/im/index.html#ch08"], ["Raft 提交", "IM · 存储与复制", "books/im/index.html#ch10"], ["部署验收", "IM · 部署与排障", "books/im/index.html#ch16"], ["节点故障", "IM · 部署与排障", "books/im/index.html#ch18"], ["监控定位", "IM · 部署与排障", "books/im/index.html#ch19"], ["先发一条消息试试", "IM · 图解与小节", "books/im/index.html#intro"], ["谁告诉小林发送成功了？", "IM · 第 1 章", "books/im/index.html#ch01"], ["两句一样的话，留几条？", "IM · 第 2 章", "books/im/index.html#ch02"], ["进了电梯，没等到回信怎么办？", "IM · 图解与小节", "books/im/index.html#ch02-timeout"], ["消息重试，怎样做到幂等？", "IM · 图解与小节", "books/im/index.html#ch02-retry"], ["看到了 42，能跳过 41 吗？", "IM · 图解与小节", "books/im/index.html#ch02-gap"], ["谁管账号，谁送消息？", "IM · 图解与小节", "books/im/index.html#teamwork"], ["打开网页后，谁接手这两份工作？", "IM · 图解与小节", "books/im/index.html#names"], ["小林只选了群，怎么知道要发给小周？", "IM · 图解与小节", "books/im/index.html#group-setup"], ["让两套服务配合一次", "IM · 图解与小节", "books/im/index.html#walkthrough"], ["群里确实有 41，小周却看不到", "IM · 图解与小节", "books/im/index.html#visibility"], ["读懂两套服务的协作图", "IM · 图解与小节", "books/im/index.html#overview"], ["网页上点“重发”，还算同一次发送吗？", "IM · 图解与小节", "books/im/index.html#web-retry"], ["换台设备，消息怎么走？", "IM · 图解与小节", "books/im/index.html#devices"], ["两个账号，四个客户端，要回几封信？", "IM · 图解与小节", "books/im/index.html#ch01-devices"], ["同一个账号，两部手机为什么查到不同的记录？", "IM · 图解与小节", "books/im/index.html#ch02-devices"], ["服务器重启，消息还在吗？", "IM · 第 3 章", "books/im/index.html#ch03"], ["手机里有气泡，群历史里就有吗？", "IM · 图解与小节", "books/im/index.html#ch03-devices"], ["三台机器，谁管什么？", "IM · 第 4 章", "books/im/index.html#ch04"], ["从按下发送到写进群历史", "IM · 第 5 章", "books/im/index.html#ch05"], ["一条群消息怎样送到多台设备", "IM · 第 6 章", "books/im/index.html#ch06"], ["登录一台新设备，谁会被挤下线？", "IM · 图解与小节", "books/im/index.html#ch06-login"], ["桌面正在收消息，为什么还要发离线提醒？", "IM · 图解与小节", "books/im/index.html#ch06-notice"], ["同一台桌面在线，换成上游 v3 会怎样？", "IM · 图解与小节", "books/im/index.html#ch06-compare"], ["升级 IM，就能分别管理两台手机的登录吗？", "IM · 图解与小节", "books/im/index.html#ch06-credentials"], ["桌面清了红点，手机为什么还显示 1？", "IM · 图解与小节", "books/im/index.html#ch06-unread"], ["补齐聊天记录，算清未读数", "IM · 第 7 章", "books/im/index.html#ch07"], ["发送超时后，再发会怎样？", "IM · 第 8 章", "books/im/index.html#ch08"], ["失去联系的主，还能做决定吗？", "IM · 第 9 章", "books/im/index.html#ch09"], ["写到磁盘，离真正生效还差多远？", "IM · 第 10 章", "books/im/index.html#ch10"], ["上游 v2 的三层主节点怎么来", "IM · 第 11 章", "books/im/index.html#ch11"], ["重启和换主后，Raft 怎样记住承诺？", "IM · 第 12 章", "books/im/index.html#ch12"], ["上游 v3 的两层 Raft 各管什么", "IM · 第 13 章", "books/im/index.html#ch13"], ["频道里哪几份写入确认才算数", "IM · 第 14 章", "books/im/index.html#ch14"], ["新频道主凭什么接着写下去", "IM · 第 15 章", "books/im/index.html#ch15"], ["从一台到三台，怎样验收部署", "IM · 第 16 章", "books/im/index.html#ch16"], ["维护前先分清切主和迁副本", "IM · 第 17 章", "books/im/index.html#ch17"], ["停掉一台，为什么两个群表现不同", "IM · 第 18 章", "books/im/index.html#ch18"], ["从用户的一句话找到该看的指标", "IM · 第 19 章", "books/im/index.html#ch19"], ["结案前，再问一次第 41 条在哪里", "IM · 第 20 章", "books/im/index.html#ch20"], ["词语速查", "IM · 附录 A", "books/im/index.html#appA"], ["版本与证据", "IM · 附录 B", "books/im/index.html#appB"], ["实现对照", "IM · 附录 C", "books/im/index.html#appC"], ["值班检查表", "IM · 附录 D", "books/im/index.html#appD"], ["监控查询", "IM · 附录 E", "books/im/index.html#appE"], ["实验自查清单", "IM · 附录 F", "books/im/index.html#appF"], ["发送超时后，为什么别急着换个编号？", "笔记 · 开发笔记", "notes/retry/index.html"], ["电脑上读过了，手机为什么还有红点？", "笔记 · 多端同步", "notes/unread/index.html"], ["停了一台机器，为什么有的群还能发消息？", "笔记 · 故障排查", "notes/placement/index.html"]], "im", ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch15", "ch16", "ch17", "ch18", "ch19", "ch20"], {"cover": "封面", "toc": "目录", "intro": "先发一条消息试试", "ch02-timeout": "进了电梯，没等到回信怎么办？", "ch02-retry": "消息重试，怎样做到幂等？", "ch02-gap": "看到了 42，能跳过 41 吗？", "teamwork": "谁管账号，谁送消息？", "names": "打开网页后，谁接手这两份工作？", "group-setup": "小林只选了群，怎么知道要发给小周？", "walkthrough": "让两套服务配合一次", "visibility": "群里确实有 41，小周却看不到", "overview": "读懂两套服务的协作图", "web-retry": "网页上点“重发”，还算同一次发送吗？", "devices": "换台设备，消息怎么走？", "ch01-devices": "两个账号，四个客户端，要回几封信？", "ch02-devices": "同一个账号，两部手机为什么查到不同的记录？", "ch03-devices": "手机里有气泡，群历史里就有吗？", "ch06-login": "登录一台新设备，谁会被挤下线？", "ch06-notice": "桌面正在收消息，为什么还要发离线提醒？", "ch06-compare": "同一台桌面在线，换成上游 v3 会怎样？", "ch06-credentials": "升级 IM，就能分别管理两台手机的登录吗？", "ch06-unread": "桌面清了红点，手机为什么还显示 1？", "appA": "词语速查", "appB": "版本与证据", "appC": "实现对照", "appD": "值班检查表", "appE": "监控查询", "appF": "实验自查清单"}];
+<footer class="foot bound"><a href="index.html">Guosong 的技术书架</a><a href="notes/index.html">技术笔记 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<script>const [entries,slug,chapters,saved]=[[["图解IM", "图解系列 · 即时通信", "books/im/guide/index.html"], ["网页重发", "IM · 客户端与多端", "books/im/index.html#web-retry"], ["多端对照", "IM · 客户端与多端", "books/im/index.html#devices"], ["未读同步", "IM · 客户端与多端", "books/im/index.html#ch06-unread"], ["服务分工", "IM · 业务服务", "books/im/index.html#teamwork"], ["建群与成员", "IM · 业务服务", "books/im/index.html#group-setup"], ["历史可见性", "IM · 业务服务", "books/im/index.html#visibility"], ["重启与持久化", "IM · 存储与复制", "books/im/index.html#ch03"], ["重试幂等", "IM · 存储与复制", "books/im/index.html#ch08"], ["Raft 提交", "IM · 存储与复制", "books/im/index.html#ch10"], ["部署验收", "IM · 部署与排障", "books/im/index.html#ch16"], ["节点故障", "IM · 部署与排障", "books/im/index.html#ch18"], ["监控定位", "IM · 部署与排障", "books/im/index.html#ch19"], ["先发一条消息试试", "IM · 图解与小节", "books/im/index.html#intro"], ["谁告诉小林发送成功了？", "IM · 第 1 章", "books/im/index.html#ch01"], ["两句一样的话，留几条？", "IM · 第 2 章", "books/im/index.html#ch02"], ["进了电梯，没等到回信怎么办？", "IM · 图解与小节", "books/im/index.html#ch02-timeout"], ["消息重试，怎样做到幂等？", "IM · 图解与小节", "books/im/index.html#ch02-retry"], ["看到了 42，能跳过 41 吗？", "IM · 图解与小节", "books/im/index.html#ch02-gap"], ["谁管账号，谁送消息？", "IM · 图解与小节", "books/im/index.html#teamwork"], ["打开网页后，谁接手这两份工作？", "IM · 图解与小节", "books/im/index.html#names"], ["小林只选了群，怎么知道要发给小周？", "IM · 图解与小节", "books/im/index.html#group-setup"], ["让两套服务配合一次", "IM · 图解与小节", "books/im/index.html#walkthrough"], ["群里确实有 41，小周却看不到", "IM · 图解与小节", "books/im/index.html#visibility"], ["读懂两套服务的协作图", "IM · 图解与小节", "books/im/index.html#overview"], ["网页上点“重发”，还算同一次发送吗？", "IM · 图解与小节", "books/im/index.html#web-retry"], ["换台设备，消息怎么走？", "IM · 图解与小节", "books/im/index.html#devices"], ["两个账号，四个客户端，要回几封信？", "IM · 图解与小节", "books/im/index.html#ch01-devices"], ["同一个账号，两部手机为什么查到不同的记录？", "IM · 图解与小节", "books/im/index.html#ch02-devices"], ["服务器重启，消息还在吗？", "IM · 第 3 章", "books/im/index.html#ch03"], ["手机里有气泡，群历史里就有吗？", "IM · 图解与小节", "books/im/index.html#ch03-devices"], ["三台机器，谁管什么？", "IM · 第 4 章", "books/im/index.html#ch04"], ["从按下发送到写进群历史", "IM · 第 5 章", "books/im/index.html#ch05"], ["一条群消息怎样送到多台设备", "IM · 第 6 章", "books/im/index.html#ch06"], ["登录一台新设备，谁会被挤下线？", "IM · 图解与小节", "books/im/index.html#ch06-login"], ["桌面正在收消息，为什么还要发离线提醒？", "IM · 图解与小节", "books/im/index.html#ch06-notice"], ["同一台桌面在线，换成上游 v3 会怎样？", "IM · 图解与小节", "books/im/index.html#ch06-compare"], ["升级 IM，就能分别管理两台手机的登录吗？", "IM · 图解与小节", "books/im/index.html#ch06-credentials"], ["桌面清了红点，手机为什么还显示 1？", "IM · 图解与小节", "books/im/index.html#ch06-unread"], ["补齐聊天记录，算清未读数", "IM · 第 7 章", "books/im/index.html#ch07"], ["发送超时后，再发会怎样？", "IM · 第 8 章", "books/im/index.html#ch08"], ["失去联系的主，还能做决定吗？", "IM · 第 9 章", "books/im/index.html#ch09"], ["写到磁盘，离真正生效还差多远？", "IM · 第 10 章", "books/im/index.html#ch10"], ["上游 v2 的三层主节点怎么来", "IM · 第 11 章", "books/im/index.html#ch11"], ["重启和换主后，Raft 怎样记住承诺？", "IM · 第 12 章", "books/im/index.html#ch12"], ["上游 v3 的两层 Raft 各管什么", "IM · 第 13 章", "books/im/index.html#ch13"], ["频道里哪几份写入确认才算数", "IM · 第 14 章", "books/im/index.html#ch14"], ["新频道主凭什么接着写下去", "IM · 第 15 章", "books/im/index.html#ch15"], ["从一台到三台，怎样验收部署", "IM · 第 16 章", "books/im/index.html#ch16"], ["维护前先分清切主和迁副本", "IM · 第 17 章", "books/im/index.html#ch17"], ["停掉一台，为什么两个群表现不同", "IM · 第 18 章", "books/im/index.html#ch18"], ["从用户的一句话找到该看的指标", "IM · 第 19 章", "books/im/index.html#ch19"], ["结案前，再问一次第 41 条在哪里", "IM · 第 20 章", "books/im/index.html#ch20"], ["词语速查", "IM · 附录 A", "books/im/index.html#appA"], ["版本与证据", "IM · 附录 B", "books/im/index.html#appB"], ["实现对照", "IM · 附录 C", "books/im/index.html#appC"], ["值班检查表", "IM · 附录 D", "books/im/index.html#appD"], ["监控查询", "IM · 附录 E", "books/im/index.html#appE"], ["实验自查清单", "IM · 附录 F", "books/im/index.html#appF"]]];
 const select = s => document.querySelector(s);
 const finder = select('#finder'), input = select('#finder input'), results = select('.results');
 const clean = text => text.toLowerCase().replace(/[\s-]/g,'');
@@ -304,7 +321,7 @@ function showMatches() {
   results.replaceChildren();
   for (const [name, meta, path] of hits) {
     const a = document.createElement('a'), type = document.createElement('small');
-    a.href = document.body.dataset.page === "notes" ? "../"+path : path;
+    a.href = document.body.dataset.root + path;
     type.textContent = meta;
     a.append(type, document.createTextNode(name));
     results.append(a);
@@ -325,6 +342,7 @@ function search() {
 select('.find').onclick = search;
 input.oninput = showMatches;
 input.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); finder.close(); }
   if (e.key === 'Enter' && !e.isComposing) results.querySelector('a')?.click();
   if (e.key === 'ArrowDown') { e.preventDefault(); results.querySelector('a')?.focus(); }
 });

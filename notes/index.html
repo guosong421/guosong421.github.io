@@ -17,7 +17,7 @@ button:hover,a:hover{color:var(--blue)}
 .i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:-.22em;flex:none}
 .bound{width:min(1160px,calc(100% - 88px));margin:0 auto}
 .top{background:#fff;border-bottom:1px solid var(--line)}
-.top .bound,.brand,.tools,nav,nav a,.find,.gh,.actions,.actions a,.eyebrow,.meta,.section-title,.pick,.searchbar,.foot{display:flex;align-items:center}
+.top .bound,.brand,.tools,nav,nav a,.find,.gh,.actions,.actions a,.eyebrow,.meta,.pick,.searchbar,.foot{display:flex;align-items:center}
 .top .bound{height:74px;gap:58px}
 .brand{gap:11px;letter-spacing:-.035em;font-size:22px;font-weight:740;white-space:nowrap}
 .brand svg{width:34px}
@@ -61,10 +61,7 @@ h1{font-size:clamp(38px,3.8vw,54px);line-height:1.24;letter-spacing:-.035em;marg
 .badge.devices{color:#087b78;background:#e4f6f2}
 .badge.retry{color:#7652bc;background:#f2edfc}
 .badge.pulse{color:#ae671b;background:#fff2de}
-.more,#notes{scroll-margin-top:20px;margin-top:34px}
-.section-title{justify-content:space-between;margin-bottom:16px}
 h2{font-size:23px;letter-spacing:-.025em;line-height:1.5}
-.section-title span{color:var(--soft);font-size:13px}
 .posts{overflow:hidden;border-radius:12px}
 .post{display:grid;grid-template-columns:118px 1fr auto;align-items:center;padding:22px 26px;gap:16px}
 .post+.post{border-top:1px solid var(--line)}
@@ -131,7 +128,7 @@ h1{font-size:clamp(32px,8.8vw,39px);margin:12px 0}.eyebrow{font-size:12px;gap:10
 .figure svg{margin-top:14px}.picks{row-gap:21px;padding:17px 0}
 .pick{position:relative;display:block;padding:0 4px 0 16px}.pick b{font-size:14px}.pick small{margin-top:5px;font-size:12px}
 .badge{display:inline-grid;width:26px;height:26px;border-radius:6px;font-size:14px;margin-right:7px;vertical-align:middle}
-h2{font-size:21px}.section-title{margin-bottom:12px}.section-title span{font-size:12px}.more,#notes{margin-top:25px}
+h2{font-size:21px}
 
 .post strong{font-size:16px;text-wrap:balance}.foot{font-size:12px;padding-top:23px}
 .note{padding:24px 18px}.cases{grid-template-columns:1fr;gap:10px}
@@ -145,21 +142,19 @@ html{background:white}.top,.tools,dialog,.actions,.foot{display:none}.bound{widt
 }
 .description h1{display:flex;align-items:center;gap:22px;margin:16px 0 19px;letter-spacing:-.035em}
 .description h1 small{font-size:22px;letter-spacing:.035em;font-weight:520;border-left:1px solid #b8cce4;padding:4px 0 4px 22px;color:#435f80}
-.section-title a{color:var(--blue);font-size:14px;font-weight:550}
-.section-title a .i{margin-left:5px}
 .post[hidden]{display:none}
 .post .date{display:grid;gap:2px}
 .post .date em{font-style:normal;color:#2656ac;font-weight:550}
 .post:hover{background:#f9fbff}
-.blog{max-width:900px;margin:52px auto 0}
-.blog-heading h1{font-size:42px;margin:10px 0 14px}
-.blog-heading p{color:var(--soft)}
+.series,.blog{max-width:920px;margin:52px auto 0}
+.series-heading h1,.blog-heading h1{font-size:42px;margin:10px 0 14px}
+.series-heading p,.blog-heading p{color:var(--soft)}
 .blog .posts{border:0;background:transparent;box-shadow:none;border-radius:0}
 .blog .post{padding:30px 0;gap:22px;grid-template-columns:112px 1fr auto;border-bottom:1px solid var(--line);border-top:0}
 .blog .post:hover{background:transparent}
 .blog .post strong{font-size:22px;display:block;margin-bottom:8px}
 .blog .post span span{line-height:1.9;font-size:15px}
-.filters{display:flex;gap:28px;border-bottom:1px solid #ccd8e7;margin-top:32px}
+.filters{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:1px solid #ccd8e7;margin-top:32px}
 .filters button{position:relative;font-size:15px;color:var(--soft);padding:9px 1px 13px}
 .filters button[aria-pressed=true]{color:var(--blue);font-weight:600}
 .filters button[aria-pressed=true]::after{content:'';height:3px;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
@@ -169,7 +164,7 @@ html{background:white}.top,.tools,dialog,.actions,.foot{display:none}.bound{widt
 .description h1{gap:14px}.description h1 small{font-size:18px;padding-left:14px}
 }
 @media(max-width:760px){
-.blog{margin:30px auto}.blog-heading h1{font-size:33px}.blog-heading p{font-size:15px}
+.series,.blog{margin:30px auto 0}.series-heading h1,.blog-heading h1{font-size:33px}.series-heading p,.blog-heading p{font-size:15px}
 .filters{gap:19px;margin-top:20px}.filters button{font-size:14px}
 .post .date{display:flex;gap:12px;align-items:center}
 .blog .post{grid-template-columns:1fr auto;padding:22px 0;gap:8px 14px}
@@ -185,9 +180,64 @@ nav{gap:12px;white-space:nowrap}.top .bound{gap:8px}
 .filters{gap:14px}.filters button{font-size:13px}
 .description h1{font-size:34px}.description h1 small{font-size:16px}
 }
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body>main{flex:1}
+.foot{border-top:1px solid var(--line);padding:21px 0 25px}
+main.bound{padding-bottom:54px}
+.book-list{display:grid;gap:26px;margin-top:32px}
+.book-card,.empty-notes{border-radius:15px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.book-card{display:grid;grid-template-columns:42% 1fr;align-items:center;overflow:hidden;transition:border-color .2s}
+.book-card:hover{border-color:#aec5eb;color:inherit}
+.jacket{background:#e8f1ff;align-self:stretch;display:grid;place-items:center;padding:46px 0 49px}
+.volume{position:relative;isolation:isolate;width:202px;aspect-ratio:22/30;border-radius:4px 8px 8px 4px;background:#2358dd;color:#fff;transform:rotate(-6deg);box-shadow:0 1px #1747b9,1px 3px #f6faff,1px 4px #bccde1,1px 6px #fff,1px 7px #9eadca,1px 9px #1742a4,0 14px 18px #123f9326;transition:transform .25s}
+.volume:before{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:#12398740;border-right:1px solid #9bb7ff77;box-shadow:inset -2px 0 1px #0f348129;border-radius:4px 0 0 4px}
+.volume svg{position:absolute;width:94%;left:6%;bottom:11%;z-index:-1}
+.volume span,.volume strong{position:absolute;left:15%;line-height:1.1}
+.vol-no{top:10%;font-weight:550;font-size:12px;letter-spacing:.04em}
+.volume strong{top:19%;font:750 67px/.98 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.04em}
+.vol-author{bottom:5.5%;font-size:12px;letter-spacing:.06em;font-weight:550}
+.book-copy{padding:40px clamp(34px,6vw,84px)}
+.book-copy h2{font-size:42px;line-height:1.25;margin:19px 0 6px;letter-spacing:-.03em}
+.book-copy p{font-size:21px;color:#435f80;letter-spacing:.04em}
+.book-copy .meta{font-size:14px;margin:19px 0 28px;gap:12px}
+.show-book{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:15px;font-weight:550;border-radius:8px;background:var(--blue);padding:10px 21px;color:white}
+.book-card:hover .show-book{background:#1744bc}
+.eyebrow a:hover,.empty-notes a:hover{text-decoration:underline}
+.empty-notes{text-align:center;margin-top:32px;padding:68px 16px}
+.empty-notes h2{font-size:20px;margin:12px 0}
+.empty-notes a{color:var(--blue);font-size:15px}
+.empty-notes .i{margin-left:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.book-card:hover .volume{transform:translateY(-4px) rotate(-3deg)}
+}
+@media(max-width:760px){
+main.bound{padding-bottom:32px}
+.book-list,.empty-notes{margin-top:22px}
+.empty-notes{padding:44px 12px}
+.jacket{padding:34px 0 39px}
+.volume{width:155px}
+.volume strong{font-size:51px}
+.vol-no,.vol-author{font-size:10px}
+.book-copy{padding:28px 24px}
+.book-copy h2{font-size:33px;margin:14px 0 5px}
+.book-copy p{font-size:18px}
+.book-copy .meta{font-size:13px;gap:9px;margin:14px 0 22px}
+}
+@media(max-width:520px){
+.book-card{grid-template-columns:1fr}
+.book-copy{padding:23px 24px 25px}
+.book-copy h2{margin-top:12px}
+.book-copy .meta{margin:12px 0 19px}
+.show-book{width:100%}
+.jacket{padding:25px 0 32px}
+.volume{width:136px}
+.volume strong{font-size:44px}
+.vol-no,.vol-author{font-size:9px}
+}
+@media print{.book-card{break-inside:avoid}.volume{print-color-adjust:exact}.show-book{display:none}}
 </style>
 </head>
-<body data-page="notes">
+<body data-page="notes" data-root="../">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 3v15c3 0 7 0 10 3 3-3 7-3 10-3V3c-3 0-7 0-10 3Zm0 1v13"/></symbol>
@@ -212,28 +262,37 @@ nav{gap:12px;white-space:nowrap}.top .bound{gap:8px}
    <a href="../index.html" class="nav-shelf">图解系列</a>
    <a href="../notes/index.html" class="nav-notes">技术笔记</a>
   </nav>
-  <div class="tools"><button class="find" aria-label="搜索书名或章节"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span>搜书名、章节或笔记</span><kbd>/</kbd></button><a class="gh" href="https://github.com/guosong421" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+  <div class="tools"><button class="find" aria-label="搜索书名或章节"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span>搜索书名或章节</span><kbd>/</kbd></button><a class="gh" href="https://github.com/guosong421" rel="noopener noreferrer" target="_blank">GitHub <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
  </div>
 </header>
 <main class="bound"><div class="blog">
  <div class="blog-heading">
-  <div class="eyebrow"><i></i>Guosong　/　Blog</div>
   <h1>技术笔记</h1>
   <p>记录读源码、做实验和排查故障时遇到的具体问题。</p>
  </div>
- <div class="filters" role="group" aria-label="按主题筛选文章"><button data-filter="" aria-pressed="true">全部</button><button data-filter="开发笔记" aria-pressed="false">开发笔记</button><button data-filter="多端同步" aria-pressed="false">多端同步</button><button data-filter="故障排查" aria-pressed="false">故障排查</button></div>
- <div class="posts"><a class="post" data-category="开发笔记" href="retry/index.html"><span class="date"><time>2026-12-24</time><em>开发笔记</em></span>
-           <span><strong>发送超时后，为什么别急着换个编号？</strong><span>请求没到，和写完后回执丢了，屏幕上看起来一样。把两种情况放在一起试一遍。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a class="post" data-category="多端同步" href="unread/index.html"><span class="date"><time>2026-12-24</time><em>多端同步</em></span>
-           <span><strong>电脑上读过了，手机为什么还有红点？</strong><span>沿着一次清未读请求，分别看账号的已读位置和手机上的数字是怎样更新的。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a class="post" data-category="故障排查" href="placement/index.html"><span class="date"><time>2026-12-24</time><em>故障排查</em></span>
-           <span><strong>停了一台机器，为什么有的群还能发消息？</strong><span>同一个入口，两个群，两种结果。排查之前，先问这个群以前有没有发过消息。</span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ <div class="empty-notes">
+ <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="40" r="39" fill="#eff5ff"/>
+  <g stroke="#5985da" stroke-width="2">
+   <rect x="20" y="18" width="36" height="46" rx="4" fill="#cfdeff" transform="rotate(-9 38 41)"/>
+   <rect x="25" y="15" width="36" height="46" rx="4" fill="white"/>
+   <path d="M33 27h19m-19 8h13m-13 8h7" stroke="#87a9e3"/>
+   <path d="m45 53 2-8 17-17q2-2 4 0l2 2q2 2 0 4L53 51Z" stroke="#2358dd" fill="#cfdeff"/>
+   <path d="m47 45 6 6m8-20 6 6" stroke="#2358dd"/>
+  </g>
+ </svg>
+ <h2>暂无笔记</h2>
+ <a href="../index.html">浏览图解系列 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<dialog id="finder" aria-label="搜索书名、章节和笔记">
- <div class="searchbar"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="搜索书名、章节和笔记" aria-label="搜索内容" autofocus><button class="close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+
+</div>
+<dialog id="finder" aria-label="搜索书名或章节">
+ <div class="searchbar"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="搜索书名或章节" aria-label="搜索内容" autofocus><button class="close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
  <div class="results"></div>
 </dialog>
 </main>
-<div class="foot bound"><a href="../index.html">Guosong 的技术书架</a><span><a href="../notes/index.html">技术笔记 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></span></div>
-<script>const [entries,slug,chapters,saved]=[[["图解IM", "图解系列 · 即时通信", "books/im/index.html"], ["网页重发", "IM · 客户端与多端", "books/im/index.html#web-retry"], ["多端对照", "IM · 客户端与多端", "books/im/index.html#devices"], ["未读同步", "IM · 客户端与多端", "books/im/index.html#ch06-unread"], ["服务分工", "IM · 业务服务", "books/im/index.html#teamwork"], ["建群与成员", "IM · 业务服务", "books/im/index.html#group-setup"], ["历史可见性", "IM · 业务服务", "books/im/index.html#visibility"], ["重启与持久化", "IM · 存储与复制", "books/im/index.html#ch03"], ["重试幂等", "IM · 存储与复制", "books/im/index.html#ch08"], ["Raft 提交", "IM · 存储与复制", "books/im/index.html#ch10"], ["部署验收", "IM · 部署与排障", "books/im/index.html#ch16"], ["节点故障", "IM · 部署与排障", "books/im/index.html#ch18"], ["监控定位", "IM · 部署与排障", "books/im/index.html#ch19"], ["先发一条消息试试", "IM · 图解与小节", "books/im/index.html#intro"], ["谁告诉小林发送成功了？", "IM · 第 1 章", "books/im/index.html#ch01"], ["两句一样的话，留几条？", "IM · 第 2 章", "books/im/index.html#ch02"], ["进了电梯，没等到回信怎么办？", "IM · 图解与小节", "books/im/index.html#ch02-timeout"], ["消息重试，怎样做到幂等？", "IM · 图解与小节", "books/im/index.html#ch02-retry"], ["看到了 42，能跳过 41 吗？", "IM · 图解与小节", "books/im/index.html#ch02-gap"], ["谁管账号，谁送消息？", "IM · 图解与小节", "books/im/index.html#teamwork"], ["打开网页后，谁接手这两份工作？", "IM · 图解与小节", "books/im/index.html#names"], ["小林只选了群，怎么知道要发给小周？", "IM · 图解与小节", "books/im/index.html#group-setup"], ["让两套服务配合一次", "IM · 图解与小节", "books/im/index.html#walkthrough"], ["群里确实有 41，小周却看不到", "IM · 图解与小节", "books/im/index.html#visibility"], ["读懂两套服务的协作图", "IM · 图解与小节", "books/im/index.html#overview"], ["网页上点“重发”，还算同一次发送吗？", "IM · 图解与小节", "books/im/index.html#web-retry"], ["换台设备，消息怎么走？", "IM · 图解与小节", "books/im/index.html#devices"], ["两个账号，四个客户端，要回几封信？", "IM · 图解与小节", "books/im/index.html#ch01-devices"], ["同一个账号，两部手机为什么查到不同的记录？", "IM · 图解与小节", "books/im/index.html#ch02-devices"], ["服务器重启，消息还在吗？", "IM · 第 3 章", "books/im/index.html#ch03"], ["手机里有气泡，群历史里就有吗？", "IM · 图解与小节", "books/im/index.html#ch03-devices"], ["三台机器，谁管什么？", "IM · 第 4 章", "books/im/index.html#ch04"], ["从按下发送到写进群历史", "IM · 第 5 章", "books/im/index.html#ch05"], ["一条群消息怎样送到多台设备", "IM · 第 6 章", "books/im/index.html#ch06"], ["登录一台新设备，谁会被挤下线？", "IM · 图解与小节", "books/im/index.html#ch06-login"], ["桌面正在收消息，为什么还要发离线提醒？", "IM · 图解与小节", "books/im/index.html#ch06-notice"], ["同一台桌面在线，换成上游 v3 会怎样？", "IM · 图解与小节", "books/im/index.html#ch06-compare"], ["升级 IM，就能分别管理两台手机的登录吗？", "IM · 图解与小节", "books/im/index.html#ch06-credentials"], ["桌面清了红点，手机为什么还显示 1？", "IM · 图解与小节", "books/im/index.html#ch06-unread"], ["补齐聊天记录，算清未读数", "IM · 第 7 章", "books/im/index.html#ch07"], ["发送超时后，再发会怎样？", "IM · 第 8 章", "books/im/index.html#ch08"], ["失去联系的主，还能做决定吗？", "IM · 第 9 章", "books/im/index.html#ch09"], ["写到磁盘，离真正生效还差多远？", "IM · 第 10 章", "books/im/index.html#ch10"], ["上游 v2 的三层主节点怎么来", "IM · 第 11 章", "books/im/index.html#ch11"], ["重启和换主后，Raft 怎样记住承诺？", "IM · 第 12 章", "books/im/index.html#ch12"], ["上游 v3 的两层 Raft 各管什么", "IM · 第 13 章", "books/im/index.html#ch13"], ["频道里哪几份写入确认才算数", "IM · 第 14 章", "books/im/index.html#ch14"], ["新频道主凭什么接着写下去", "IM · 第 15 章", "books/im/index.html#ch15"], ["从一台到三台，怎样验收部署", "IM · 第 16 章", "books/im/index.html#ch16"], ["维护前先分清切主和迁副本", "IM · 第 17 章", "books/im/index.html#ch17"], ["停掉一台，为什么两个群表现不同", "IM · 第 18 章", "books/im/index.html#ch18"], ["从用户的一句话找到该看的指标", "IM · 第 19 章", "books/im/index.html#ch19"], ["结案前，再问一次第 41 条在哪里", "IM · 第 20 章", "books/im/index.html#ch20"], ["词语速查", "IM · 附录 A", "books/im/index.html#appA"], ["版本与证据", "IM · 附录 B", "books/im/index.html#appB"], ["实现对照", "IM · 附录 C", "books/im/index.html#appC"], ["值班检查表", "IM · 附录 D", "books/im/index.html#appD"], ["监控查询", "IM · 附录 E", "books/im/index.html#appE"], ["实验自查清单", "IM · 附录 F", "books/im/index.html#appF"], ["发送超时后，为什么别急着换个编号？", "笔记 · 开发笔记", "notes/retry/index.html"], ["电脑上读过了，手机为什么还有红点？", "笔记 · 多端同步", "notes/unread/index.html"], ["停了一台机器，为什么有的群还能发消息？", "笔记 · 故障排查", "notes/placement/index.html"]], "im", ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14", "ch15", "ch16", "ch17", "ch18", "ch19", "ch20"], {"cover": "封面", "toc": "目录", "intro": "先发一条消息试试", "ch02-timeout": "进了电梯，没等到回信怎么办？", "ch02-retry": "消息重试，怎样做到幂等？", "ch02-gap": "看到了 42，能跳过 41 吗？", "teamwork": "谁管账号，谁送消息？", "names": "打开网页后，谁接手这两份工作？", "group-setup": "小林只选了群，怎么知道要发给小周？", "walkthrough": "让两套服务配合一次", "visibility": "群里确实有 41，小周却看不到", "overview": "读懂两套服务的协作图", "web-retry": "网页上点“重发”，还算同一次发送吗？", "devices": "换台设备，消息怎么走？", "ch01-devices": "两个账号，四个客户端，要回几封信？", "ch02-devices": "同一个账号，两部手机为什么查到不同的记录？", "ch03-devices": "手机里有气泡，群历史里就有吗？", "ch06-login": "登录一台新设备，谁会被挤下线？", "ch06-notice": "桌面正在收消息，为什么还要发离线提醒？", "ch06-compare": "同一台桌面在线，换成上游 v3 会怎样？", "ch06-credentials": "升级 IM，就能分别管理两台手机的登录吗？", "ch06-unread": "桌面清了红点，手机为什么还显示 1？", "appA": "词语速查", "appB": "版本与证据", "appC": "实现对照", "appD": "值班检查表", "appE": "监控查询", "appF": "实验自查清单"}];
+<footer class="foot bound"><a href="../index.html">Guosong 的技术书架</a><a href="../index.html">图解系列 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<script>const [entries,slug,chapters,saved]=[[["图解IM", "图解系列 · 即时通信", "books/im/guide/index.html"], ["网页重发", "IM · 客户端与多端", "books/im/index.html#web-retry"], ["多端对照", "IM · 客户端与多端", "books/im/index.html#devices"], ["未读同步", "IM · 客户端与多端", "books/im/index.html#ch06-unread"], ["服务分工", "IM · 业务服务", "books/im/index.html#teamwork"], ["建群与成员", "IM · 业务服务", "books/im/index.html#group-setup"], ["历史可见性", "IM · 业务服务", "books/im/index.html#visibility"], ["重启与持久化", "IM · 存储与复制", "books/im/index.html#ch03"], ["重试幂等", "IM · 存储与复制", "books/im/index.html#ch08"], ["Raft 提交", "IM · 存储与复制", "books/im/index.html#ch10"], ["部署验收", "IM · 部署与排障", "books/im/index.html#ch16"], ["节点故障", "IM · 部署与排障", "books/im/index.html#ch18"], ["监控定位", "IM · 部署与排障", "books/im/index.html#ch19"], ["先发一条消息试试", "IM · 图解与小节", "books/im/index.html#intro"], ["谁告诉小林发送成功了？", "IM · 第 1 章", "books/im/index.html#ch01"], ["两句一样的话，留几条？", "IM · 第 2 章", "books/im/index.html#ch02"], ["进了电梯，没等到回信怎么办？", "IM · 图解与小节", "books/im/index.html#ch02-timeout"], ["消息重试，怎样做到幂等？", "IM · 图解与小节", "books/im/index.html#ch02-retry"], ["看到了 42，能跳过 41 吗？", "IM · 图解与小节", "books/im/index.html#ch02-gap"], ["谁管账号，谁送消息？", "IM · 图解与小节", "books/im/index.html#teamwork"], ["打开网页后，谁接手这两份工作？", "IM · 图解与小节", "books/im/index.html#names"], ["小林只选了群，怎么知道要发给小周？", "IM · 图解与小节", "books/im/index.html#group-setup"], ["让两套服务配合一次", "IM · 图解与小节", "books/im/index.html#walkthrough"], ["群里确实有 41，小周却看不到", "IM · 图解与小节", "books/im/index.html#visibility"], ["读懂两套服务的协作图", "IM · 图解与小节", "books/im/index.html#overview"], ["网页上点“重发”，还算同一次发送吗？", "IM · 图解与小节", "books/im/index.html#web-retry"], ["换台设备，消息怎么走？", "IM · 图解与小节", "books/im/index.html#devices"], ["两个账号，四个客户端，要回几封信？", "IM · 图解与小节", "books/im/index.html#ch01-devices"], ["同一个账号，两部手机为什么查到不同的记录？", "IM · 图解与小节", "books/im/index.html#ch02-devices"], ["服务器重启，消息还在吗？", "IM · 第 3 章", "books/im/index.html#ch03"], ["手机里有气泡，群历史里就有吗？", "IM · 图解与小节", "books/im/index.html#ch03-devices"], ["三台机器，谁管什么？", "IM · 第 4 章", "books/im/index.html#ch04"], ["从按下发送到写进群历史", "IM · 第 5 章", "books/im/index.html#ch05"], ["一条群消息怎样送到多台设备", "IM · 第 6 章", "books/im/index.html#ch06"], ["登录一台新设备，谁会被挤下线？", "IM · 图解与小节", "books/im/index.html#ch06-login"], ["桌面正在收消息，为什么还要发离线提醒？", "IM · 图解与小节", "books/im/index.html#ch06-notice"], ["同一台桌面在线，换成上游 v3 会怎样？", "IM · 图解与小节", "books/im/index.html#ch06-compare"], ["升级 IM，就能分别管理两台手机的登录吗？", "IM · 图解与小节", "books/im/index.html#ch06-credentials"], ["桌面清了红点，手机为什么还显示 1？", "IM · 图解与小节", "books/im/index.html#ch06-unread"], ["补齐聊天记录，算清未读数", "IM · 第 7 章", "books/im/index.html#ch07"], ["发送超时后，再发会怎样？", "IM · 第 8 章", "books/im/index.html#ch08"], ["失去联系的主，还能做决定吗？", "IM · 第 9 章", "books/im/index.html#ch09"], ["写到磁盘，离真正生效还差多远？", "IM · 第 10 章", "books/im/index.html#ch10"], ["上游 v2 的三层主节点怎么来", "IM · 第 11 章", "books/im/index.html#ch11"], ["重启和换主后，Raft 怎样记住承诺？", "IM · 第 12 章", "books/im/index.html#ch12"], ["上游 v3 的两层 Raft 各管什么", "IM · 第 13 章", "books/im/index.html#ch13"], ["频道里哪几份写入确认才算数", "IM · 第 14 章", "books/im/index.html#ch14"], ["新频道主凭什么接着写下去", "IM · 第 15 章", "books/im/index.html#ch15"], ["从一台到三台，怎样验收部署", "IM · 第 16 章", "books/im/index.html#ch16"], ["维护前先分清切主和迁副本", "IM · 第 17 章", "books/im/index.html#ch17"], ["停掉一台，为什么两个群表现不同", "IM · 第 18 章", "books/im/index.html#ch18"], ["从用户的一句话找到该看的指标", "IM · 第 19 章", "books/im/index.html#ch19"], ["结案前，再问一次第 41 条在哪里", "IM · 第 20 章", "books/im/index.html#ch20"], ["词语速查", "IM · 附录 A", "books/im/index.html#appA"], ["版本与证据", "IM · 附录 B", "books/im/index.html#appB"], ["实现对照", "IM · 附录 C", "books/im/index.html#appC"], ["值班检查表", "IM · 附录 D", "books/im/index.html#appD"], ["监控查询", "IM · 附录 E", "books/im/index.html#appE"], ["实验自查清单", "IM · 附录 F", "books/im/index.html#appF"]]];
 const select = s => document.querySelector(s);
 const finder = select('#finder'), input = select('#finder input'), results = select('.results');
 const clean = text => text.toLowerCase().replace(/[\s-]/g,'');
@@ -243,7 +302,7 @@ function showMatches() {
   results.replaceChildren();
   for (const [name, meta, path] of hits) {
     const a = document.createElement('a'), type = document.createElement('small');
-    a.href = document.body.dataset.page === "notes" ? "../"+path : path;
+    a.href = document.body.dataset.root + path;
     type.textContent = meta;
     a.append(type, document.createTextNode(name));
     results.append(a);
@@ -264,6 +323,7 @@ function search() {
 select('.find').onclick = search;
 input.oninput = showMatches;
 input.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); finder.close(); }
   if (e.key === 'Enter' && !e.isComposing) results.querySelector('a')?.click();
   if (e.key === 'ArrowDown') { e.preventDefault(); results.querySelector('a')?.focus(); }
 });
@@ -295,15 +355,6 @@ function resume() {
 addEventListener('pageshow',resume);
 addEventListener('storage',resume);
 resume();
-}
-</script><script>const filters = document.querySelectorAll('.filters button');
-for (const tab of filters) {
-  tab.onclick = () => {
-    for (const other of filters) other.setAttribute('aria-pressed',String(tab===other));
-    for (const post of document.querySelectorAll('.post')) {
-      post.hidden = tab.dataset.filter !== '' && post.dataset.category !== tab.dataset.filter;
-    }
-  };
 }
 </script>
 </body></html>
